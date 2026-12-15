@@ -4,6 +4,8 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import type { Book, BookRequest, Message, User } from '@/types';
 
 const KEY = 'kitabi:v2';
+// Data from older versions of the app is dropped once on first launch.
+const OLD_KEYS = ['kitabi:v1'];
 
 interface State {
   users: User[];
@@ -98,6 +100,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const loaded = useRef(false);
 
   useEffect(() => {
+    AsyncStorage.multiRemove(OLD_KEYS).catch(() => {});
     AsyncStorage.getItem(KEY)
       .then((raw) => {
         if (raw) {
