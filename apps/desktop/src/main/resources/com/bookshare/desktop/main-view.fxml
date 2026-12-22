@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bookshare.desktop.controller.MainController"
+            prefWidth="1280.0" prefHeight="800.0"
+            styleClass="app-root" nodeOrientation="RIGHT_TO_LEFT">
+
+    <top>
+        <VBox spacing="0" styleClass="header-wrap">
+            <HBox alignment="CENTER_RIGHT" spacing="16" styleClass="top-header">
+                <padding>
+                    <Insets top="16" right="28" bottom="16" left="28"/>
+                </padding>
+
+                <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="brand-box">
+                    <StackPane styleClass="logo-badge">
+                        <Label text="📚" styleClass="logo-emoji"/>
+                    </StackPane>
+                    <VBox spacing="2" alignment="CENTER_RIGHT">
+                        <Label text="تبادل الكتب المدرسية" styleClass="brand-title"/>
+                        <Label text="جت • باقة الغربية" styleClass="brand-subtitle"/>
+                    </VBox>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER" spacing="6" styleClass="nav-box">
+                    <Button fx:id="navHomeBtn" text="الرئيسية" onAction="#showHome" styleClass="nav-btn, nav-btn-active"/>
+                    <Button fx:id="navAddBtn" text="إضافة كتاب" onAction="#showAddBook" styleClass="nav-btn"/>
+                    <Button fx:id="navRequestsBtn" text="طلبات الكتب" onAction="#showRequests" styleClass="nav-btn"/>
+                </HBox>
+
+                <Label text="مجاني بالكامل" styleClass="free-pill"/>
+            </HBox>
+            <Separator/>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contentStack" styleClass="content-stack">
+            <padding>
+                <Insets top="20" right="24" bottom="24" left="24"/>
+            </padding>
+
+            <!-- HOME PAGE -->
+            <ScrollPane fx:id="homeView" fitToWidth="true" hbarPolicy="NEVER" styleClass="page-scroll">
+                <content>
+                    <VBox spacing="20" styleClass="page-container">
+                        <VBox spacing="12" styleClass="hero-card">
+                            <padding>
+                                <Insets top="28" right="28" bottom="26" left="28"/>
+                            </padding>
+                            <Label text="تبادل الكتب المدرسية بسهولة" styleClass="hero-title"/>
+                            <Label text="أضف كتابًا لا تحتاجه، أو ابحث عن كتاب لطفلك في جت وباقة الغربية. الخدمة مجانية والتواصل عبر واتساب."
+                                   wrapText="true" styleClass="hero-subtitle"/>
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="إضافة كتاب" onAction="#showAddBook" styleClass="primary-btn"/>
+                                <Button text="طلب كتاب" onAction="#showRequests" styleClass="secondary-btn"/>
+                            </HBox>
+                            <Label text="بدون تسجيل • بدون دفع • الكتب مجانية فقط" styleClass="hero-note"/>
+                        </VBox>
+
+                        <HBox spacing="12" alignment="CENTER_RIGHT" styleClass="stats-row">
+                            <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+                                <Label text="كتب متاحة الآن" styleClass="stat-label"/>
+                                <Label fx:id="availableCountLabel" text="0" styleClass="stat-value"/>
+                            </VBox>
+                            <VBox spacing="4" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+                                <Label text="طلبات الكتب" styleClass="stat-label"/>
+                                <Label fx:id="requestsCountLabel" text="0" styleClass="stat-value"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="14" styleClass="filters-card">
+                            <padding>
+                                <Insets top="18" right="18" bottom="18" left="18"/>
+                            </padding>
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Label text="ابحث عن الكتاب المناسب" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="resultsCountLabel" text="0 نتيجة" styleClass="muted-label"/>
+                            </HBox>
+
+                            <GridPane hgap="12" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="40"/>
+                                    <ColumnConstraints percentWidth="20"/>
+                                    <ColumnConstraints percentWidth="20"/>
+                                    <ColumnConstraints percentWidth="20"/>
+                                </columnConstraints>
+
+                                <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label text="اسم الكتاب" styleClass="field-label"/>
+                                    <TextField fx:id="searchField" promptText="اكتب اسم الكتاب..." styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label text="الصف" styleClass="field-label"/>
+                                    <ComboBox fx:id="gradeFilter" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                    <Label text="البلدة" styleClass="field-label"/>
+                                    <ComboBox fx:id="townFilter" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="6" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                                    <Label text="الحالة" styleClass="field-label"/>
+                                    <ComboBox fx:id="statusFilter" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+                            </GridPane>
+
+                            <TitledPane text="خيارات إضافية (اختياري)" expanded="false" styleClass="soft-pane">
+                                <content>
+                                    <GridPane hgap="12" vgap="10">
+                                        <padding><Insets top="10" right="0" bottom="0" left="0"/></padding>
+                                        <columnConstraints>
+                                            <ColumnConstraints percentWidth="60"/>
+                                            <ColumnConstraints percentWidth="40"/>
+                                        </columnConstraints>
+                                        <VBox spacing="6" GridPane.columnIndex="0">
+                                            <Label text="المدرسة" styleClass="field-label"/>
+                                            <ComboBox fx:id="schoolFilter" maxWidth="Infinity" styleClass="input"/>
+                                        </VBox>
+                                        <VBox spacing="6" GridPane.columnIndex="1">
+                                            <Label text="نوع العرض" styleClass="field-label"/>
+                                            <ComboBox fx:id="bundleFilter" maxWidth="Infinity" styleClass="input"/>
+                                        </VBox>
+                                    </GridPane>
+                                </content>
+                            </TitledPane>
+
+                            <HBox spacing="8" alignment="CENTER_RIGHT">
+                                <Label text="الكتب المتاحة تظهر أولاً تلقائيًا" styleClass="hint-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="مسح الفلاتر" onAction="#clearFilters" styleClass="ghost-btn"/>
+                            </HBox>
+                        </VBox>
+
+                        <Label fx:id="feedbackLabel" text="" visible="false" managed="false" wrapText="true" styleClass="feedback-success"/>
+
+                        <FlowPane fx:id="booksGrid" hgap="16" vgap="16" prefWrapLength="1180" styleClass="books-grid"/>
+                        <VBox fx:id="emptyStateBox" alignment="CENTER" spacing="8" managed="false" visible="false" styleClass="empty-state">
+                            <padding><Insets top="28" right="20" bottom="28" left="20"/></padding>
+                            <Label text="لا توجد كتب مطابقة" styleClass="empty-title"/>
+                            <Label text="جرّب تغيير البحث أو امسح الفلاتر." styleClass="muted-label"/>
+                        </VBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <!-- ADD BOOK PAGE -->
+            <ScrollPane fx:id="addBookView" fitToWidth="true" hbarPolicy="NEVER" visible="false" managed="false" styleClass="page-scroll">
+                <content>
+                    <VBox spacing="16" styleClass="page-container narrow-page">
+                        <VBox spacing="6">
+                            <Label text="إضافة كتاب" styleClass="page-title"/>
+                            <Label text="اكتب المعلومات الأساسية فقط، وسيظهر الكتاب للآخرين مباشرة." styleClass="muted-label"/>
+                        </VBox>
+
+                        <VBox spacing="14" styleClass="form-card">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+                            <Label fx:id="formMessageLabel" text="" visible="false" managed="false" wrapText="true" styleClass="feedback-error"/>
+
+                            <GridPane hgap="12" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="50"/>
+                                    <ColumnConstraints percentWidth="50"/>
+                                </columnConstraints>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label text="اسم الكتاب *" styleClass="field-label"/>
+                                    <TextField fx:id="bookNameField" promptText="مثال: الرياضيات للصف الخامس" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label text="الصف * (1-12)" styleClass="field-label"/>
+                                    <ComboBox fx:id="bookGradeField" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label text="المدرسة *" styleClass="field-label"/>
+                                    <TextField fx:id="bookSchoolField" promptText="اسم المدرسة" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label text="البلدة *" styleClass="field-label"/>
+                                    <ComboBox fx:id="bookTownField" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                    <Label text="سنة الطبعة" styleClass="field-label"/>
+                                    <TextField fx:id="bookYearField" promptText="مثال: 2024" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <Label text="حالة الكتاب *" styleClass="field-label"/>
+                                    <ComboBox fx:id="bookConditionField" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+
+                                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                    <Label text="رقم واتساب للتواصل *" styleClass="field-label"/>
+                                    <TextField fx:id="bookWhatsappField" promptText="05XXXXXXXX" styleClass="input"/>
+                                    <Label text="يُفضّل رقم أحد الوالدين" styleClass="hint-label"/>
+                                </VBox>
+                                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                    <Label text="صورة الكتاب (اختياري)" styleClass="field-label"/>
+                                    <HBox spacing="8" alignment="CENTER_RIGHT">
+                                        <TextField fx:id="bookPhotoField" promptText="لم يتم اختيار صورة" editable="false" HBox.hgrow="ALWAYS" styleClass="input"/>
+                                        <Button text="اختيار صورة" onAction="#choosePhoto" styleClass="ghost-btn"/>
+                                    </HBox>
+                                    <Label text="الصورة اختيارية" styleClass="hint-label"/>
+                                </VBox>
+                            </GridPane>
+
+                            <VBox spacing="8" styleClass="bundle-box">
+                                <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+                                <CheckBox fx:id="bundleCheck" text="هذه باقة كاملة لكتب صف واحد" styleClass="checkbox"/>
+                                <Label text="إذا كانت باقة، اكتب أسماء الكتب المشمولة باختصار." styleClass="hint-label"/>
+                                <TextArea fx:id="bundleItemsArea" promptText="مثال: الرياضيات، العلوم، اللغة العربية..." prefRowCount="3" wrapText="true" styleClass="input, text-area"/>
+                            </VBox>
+
+                            <VBox spacing="8">
+                                <CheckBox fx:id="freeRuleCheck" text="أؤكد أن الكتاب مجاني (ممنوع البيع)" styleClass="checkbox"/>
+                                <Label text="* الحقول المطلوبة" styleClass="muted-label"/>
+                            </VBox>
+
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="نشر الكتاب" onAction="#submitBook" styleClass="primary-btn"/>
+                                <Button text="مسح الحقول" onAction="#clearBookForm" styleClass="ghost-btn"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <!-- REQUESTS PAGE -->
+            <ScrollPane fx:id="requestsView" fitToWidth="true" hbarPolicy="NEVER" visible="false" managed="false" styleClass="page-scroll">
+                <content>
+                    <VBox spacing="16" styleClass="page-container">
+                        <VBox spacing="6">
+                            <Label text="طلبات الكتب" styleClass="page-title"/>
+                            <Label text="لم تجد الكتاب؟ اترك طلبًا بسيطًا وسيتمكن من يملكه من التواصل معك." styleClass="muted-label"/>
+                        </VBox>
+
+                        <HBox spacing="16" alignment="TOP_RIGHT">
+                            <VBox spacing="12" styleClass="form-card" prefWidth="420" minWidth="340">
+                                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                                <Label text="اطلب كتابًا" styleClass="section-title"/>
+                                <Label fx:id="requestFormMessageLabel" text="" visible="false" managed="false" wrapText="true" styleClass="feedback-error"/>
+
+                                <VBox spacing="5">
+                                    <Label text="اسم الكتاب المطلوب *" styleClass="field-label"/>
+                                    <TextField fx:id="requestBookNameField" promptText="مثال: علوم للصف السابع" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="5">
+                                    <Label text="الصف *" styleClass="field-label"/>
+                                    <ComboBox fx:id="requestGradeField" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="5">
+                                    <Label text="البلدة *" styleClass="field-label"/>
+                                    <ComboBox fx:id="requestTownField" maxWidth="Infinity" styleClass="input"/>
+                                </VBox>
+                                <VBox spacing="5">
+                                    <Label text="رقم واتساب *" styleClass="field-label"/>
+                                    <TextField fx:id="requestWhatsappField" promptText="05XXXXXXXX" styleClass="input"/>
+                                    <Label text="لا نطلب اسمك أو أي معلومات إضافية." styleClass="hint-label"/>
+                                </VBox>
+                                <Button text="نشر الطلب" onAction="#submitRequest" maxWidth="Infinity" styleClass="primary-btn"/>
+                            </VBox>
+
+                            <VBox spacing="12" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_RIGHT" spacing="10">
+                                    <Label text="الطلبات الحالية" styleClass="section-title"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="requestsListCountLabel" text="0 طلب" styleClass="muted-label"/>
+                                </HBox>
+                                <VBox fx:id="requestsListBox" spacing="10" styleClass="requests-list"/>
+                                <VBox fx:id="requestsEmptyState" alignment="CENTER" spacing="8" managed="false" visible="false" styleClass="empty-state">
+                                    <padding><Insets top="24" right="20" bottom="24" left="20"/></padding>
+                                    <Label text="لا توجد طلبات حالياً" styleClass="empty-title"/>
+                                    <Label text="يمكنك إضافة أول طلب الآن." styleClass="muted-label"/>
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <!-- DETAILS PAGE -->
+            <ScrollPane fx:id="detailsView" fitToWidth="true" hbarPolicy="NEVER" visible="false" managed="false" styleClass="page-scroll">
+                <content>
+                    <VBox spacing="16" styleClass="page-container narrow-page">
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button text="← العودة إلى الكتب" onAction="#showHome" styleClass="ghost-btn"/>
+                        </HBox>
+                        <HBox spacing="18" styleClass="details-card" alignment="TOP_RIGHT">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <StackPane fx:id="detailsImagePane" prefWidth="320" minWidth="260" prefHeight="360" styleClass="details-image"/>
+                            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                <HBox spacing="8" alignment="CENTER_RIGHT">
+                                    <Label fx:id="detailsStatusBadge" text="متوفر" styleClass="badge, badge-available"/>
+                                    <Label fx:id="detailsBundleBadge" text="باقة صف كامل" visible="false" managed="false" styleClass="badge, badge-bundle"/>
+                                </HBox>
+                                <Label fx:id="detailsTitle" text="اسم الكتاب" wrapText="true" styleClass="details-title"/>
+                                <Label fx:id="detailsMeta" text="" wrapText="true" styleClass="details-meta"/>
+                                <GridPane hgap="12" vgap="10" styleClass="details-grid">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="50"/>
+                                        <ColumnConstraints percentWidth="50"/>
+                                    </columnConstraints>
+                                    <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                        <Label text="الصف" styleClass="field-label"/><Label fx:id="detailsGrade" styleClass="details-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                        <Label text="البلدة" styleClass="field-label"/><Label fx:id="detailsTown" styleClass="details-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                        <Label text="المدرسة" styleClass="field-label"/><Label fx:id="detailsSchool" styleClass="details-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                        <Label text="سنة الطبعة" styleClass="field-label"/><Label fx:id="detailsYear" styleClass="details-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                        <Label text="حالة الكتاب" styleClass="field-label"/><Label fx:id="detailsCondition" styleClass="details-value"/>
+                                    </VBox>
+                                    <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                        <Label text="التواصل" styleClass="field-label"/><Label fx:id="detailsContact" text="عبر واتساب" styleClass="details-value"/>
+                                    </VBox>
+                                </GridPane>
+
+                                <VBox fx:id="detailsBundleBox" spacing="6" visible="false" managed="false" styleClass="bundle-box">
+                                    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                                    <Label text="الكتب المشمولة في الباقة" styleClass="field-label"/>
+                                    <Label fx:id="detailsBundleItems" wrapText="true" styleClass="details-value"/>
+                                </VBox>
+
+                                <Label fx:id="detailsWarning" text="هذا الكتاب تم تسليمه ولا يتوفر زر تواصل." visible="false" managed="false"
+                                       wrapText="true" styleClass="warning-box"/>
+
+                                <HBox spacing="10" alignment="CENTER_RIGHT">
+                                    <Button fx:id="detailsWhatsappBtn" text="تواصل عبر واتساب" onAction="#contactCurrentBook" styleClass="whatsapp-btn"/>
+                                    <Button text="تبليغ عن إعلان" onAction="#reportCurrentBook" styleClass="ghost-danger-btn"/>
+                                </HBox>
+                                <Label text="ملاحظة: جميع الكتب مجانية. إذا طُلب منك مبلغ، استخدم زر التبليغ." styleClass="hint-label"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </StackPane>
+    </center>
+</BorderPane>
