@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# كتابي — Web Frontend (Next.js)
 
-## Getting Started
+واجهة ويب عربية RTL لمنصة تبادل وتبرع الكتب للجميع (كل الكتب / كل الناس)، مبنية بـ Next.js 16 + Tailwind CSS 4 + Turbopack.
 
-First, run the development server:
+## التشغيل
+
+من جذر المستودع:
+
+```bash
+npm run dev --workspace @bookshare/web
+```
+
+أو من داخل `apps/web`:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+افتح [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## إعداد الربط بالـ Backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+انسخ `.env.example` إلى `.env.local` وضبط عنوان الـ API:
 
-## Learn More
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8080
+```
 
-To learn more about Next.js, take a look at the following resources:
+بدون هذا المتغير تعمل الواجهة بالبيانات التجريبية في `src/lib/data.ts` (لا حاجة لـ backend لتجربة الشاشات). عند ضبطه تستخدم الصفحات `src/lib/api.ts` وترسل `Authorization: Bearer <token>` بعد تسجيل الدخول.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## الصفحات
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — الرئيسية والبحث والفلاتر والكتب
+- `/books/[id]` — تفاصيل الكتاب، طلبه، والتبليغ
+- `/add` — إضافة كتاب (`POST /api/books`)
+- `/requests` — الطلبات الواردة/الصادرة وإجراءات القبول/الرفض/الإلغاء/إتمام التسليم
+- `/login` — تسجيل الدخول (حساب تجريبي: `demo@kitabi.app` / `123456`)
+- `/privacy` — الخصوصية
 
-## Deploy on Vercel
+## ملاحظات الأمان
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- النقاط وعدّاد التبادلات تُحسب على الخادم عند `POST /api/requests/:id/complete` فقط، ولا تُعدَّل من الواجهة.
+- كلمة المرور لا تُخزَّن محلياً؛ يُحفظ رمز الوصول فقط في `localStorage` عبر `src/lib/auth.ts`.
+- الصور تُرفع عبر توقيع الخادم `POST /api/uploads/sign`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## التحقق
+
+```bash
+npm run lint --workspace @bookshare/web
+npm run build --workspace @bookshare/web
+```
